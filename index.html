@@ -27,7 +27,7 @@ input.big{height:64px;font:500 28px 'JetBrains Mono',monospace}
 .cta.stop{background:var(--no)}
 .ghost{height:48px;border-radius:12px;border:1px dashed var(--bd);background:transparent;color:var(--ac);font-weight:600}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{height:130px;text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.tile{min-height:130px;text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
 .tile b{display:block;font:700 18px 'Space Grotesk',sans-serif}.tile small{color:var(--dm);font-size:13px}
 .seg{display:flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden}
 .seg button{width:64px;height:44px;border:0;background:transparent;font-weight:600;font-size:14px}
@@ -46,23 +46,23 @@ input.big{height:64px;font:500 28px 'JetBrains Mono',monospace}
 <section class="view on" id="v-home">
   <div class="row sb">
     <div><h1>CarnetAuto</h1><div class="dm" id="sync" style="color:var(--ok);font-size:13px"></div></div>
-    <div class="row"><select id="car" aria-label="Voiture" hidden></select><button class="ib" data-go="v-set" aria-label="Réglages">&#9881;</button></div>
+    <div class="row"><select id="car" aria-label="Voiture" hidden></select><button class="ib" data-go="v-set" aria-label="RÃ©glages">&#9881;</button></div>
   </div>
   <div class="card">
     <div class="row">
-      <div class="seg"><button data-m="mois">Mois</button><button data-m="annee">Année</button></div>
-      <div class="row sb" style="flex:1"><button class="ib" id="pprev" aria-label="Période précédente">&#8249;</button><b id="plab" style="font-size:15px"></b><button class="ib" id="pnext" aria-label="Période suivante">&#8250;</button></div>
+      <div class="seg"><button data-m="mois">Mois</button><button data-m="annee">AnnÃ©e</button></div>
+      <div class="row sb" style="flex:1"><button class="ib" id="pprev" aria-label="PÃ©riode prÃ©cÃ©dente">&#8249;</button><b id="plab" style="font-size:15px"></b><button class="ib" id="pnext" aria-label="PÃ©riode suivante">&#8250;</button></div>
     </div>
-    <div class="row sb" style="align-items:baseline"><span class="dm" style="font-size:14px">Total des dépenses</span><span class="mono ac" id="tot" style="font-size:28px">—</span></div>
+    <div class="row sb" style="align-items:baseline"><span class="dm" style="font-size:14px">Total des dÃ©penses</span><span class="mono ac" id="tot" style="font-size:28px">â€”</span></div>
     <div class="dm" id="det"></div>
   </div>
   <div class="tiles">
     <button class="tile" data-go="v-plein"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A93A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h11M13 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M6 8h6"/></svg><span><b>Plein</b><small>Montant + litres</small></span></button>
-    <button class="tile" data-go="v-ent"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A93A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg><span><b>Entretien</b><small>Lignes + total auto</small></span></button>
+    <button class="tile" data-go="v-ent"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A93A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg><span><b>Entretien et CT</b><small>Lignes + total auto</small></span></button>
     <button class="tile" data-go="v-ach"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A93A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg><span><b>Achat</b><small>Produit ou accessoire</small></span></button>
-    <button class="tile" data-go="v-clean"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A93A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span><b>Nettoyage</b><small id="tcs">Démarrer / arrêter</small></span></button>
+    <button class="tile" data-go="v-clean"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8A93A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span><b>Nettoyage</b><small id="tcs">DÃ©marrer / arrÃªter</small></span></button>
   </div>
-  <div class="dm" style="margin-top:6px">Dernières saisies</div>
+  <div class="dm" style="margin-top:6px">DerniÃ¨res saisies</div>
   <div id="rec"></div>
 </section>
 
@@ -70,23 +70,24 @@ input.big{height:64px;font:500 28px 'JetBrains Mono',monospace}
   <div class="row"><button class="ib" data-go="v-home" aria-label="Retour">&#8592;</button><h1>Plein</h1></div>
   <div class="dm carline"></div>
   <label class="f">Date<input type="date" id="pd"></label>
-  <label class="f">Montant (€)<input class="big" id="pm" inputmode="decimal" placeholder="0,00"></label>
+  <label class="f">Montant (â‚¬)<input class="big" id="pm" inputmode="decimal" placeholder="0,00"></label>
   <label class="f">Volume (L)<input class="big" id="pv" inputmode="decimal" placeholder="0,00"></label>
-  <div class="card row sb" style="flex-direction:row"><span class="dm" style="font-size:14px">Prix au litre</span><span class="mono" id="ppl" style="color:var(--ok)">—</span></div>
-  <label class="f">Kilométrage (facultatif)<input id="pk" inputmode="numeric"></label>
+  <div class="card row sb" style="flex-direction:row"><span class="dm" style="font-size:14px">Prix au litre</span><span class="mono" id="ppl" style="color:var(--ok)">â€”</span></div>
+  <label class="f">KilomÃ©trage (facultatif)<input id="pk" inputmode="numeric"></label>
   <button class="cta" id="sp">Enregistrer le plein</button>
 </section>
 
 <section class="view" id="v-ent">
-  <div class="row"><button class="ib" data-go="v-home" aria-label="Retour">&#8592;</button><h1>Entretien</h1></div>
+  <div class="row"><button class="ib" data-go="v-home" aria-label="Retour">&#8592;</button><h1 style="font-size:22px;line-height:1.2">Entretien et CT</h1></div>
   <div class="dm carline"></div>
-  <label class="f">Où ?<input id="eg" placeholder="Garage, enseigne…"></label>
+  <label class="f">OÃ¹ ?<input id="eg" placeholder="Garage, enseigneâ€¦"></label>
   <label class="f">Date<input type="date" id="ed"></label>
-  <div class="dm">Éléments entretenus</div>
+  <label class="f">KilomÃ©trage lors de lâ€™entretien (facultatif)<input id="ek" inputmode="numeric"></label>
+  <div class="dm">Ã‰lÃ©ments entretenus</div>
   <div id="el" style="display:flex;flex-direction:column;gap:8px"></div>
   <button class="ghost" id="addl">+ Ajouter une ligne</button>
-  <div class="card row sb" style="flex-direction:row;border-color:var(--ac)"><span class="dm" style="font-size:14px">Total (calculé automatiquement)</span><span class="mono ac" id="et" style="font-size:24px">0,00 €</span></div>
-  <button class="cta" id="se">Enregistrer l’entretien</button>
+  <div class="card row sb" style="flex-direction:row;border-color:var(--ac)"><span class="dm" style="font-size:14px">Total (calculÃ© automatiquement)</span><span class="mono ac" id="et" style="font-size:24px">0,00 â‚¬</span></div>
+  <button class="cta" id="se">Enregistrer lâ€™entretien</button>
 </section>
 
 <section class="view" id="v-ach">
@@ -94,9 +95,9 @@ input.big{height:64px;font:500 28px 'JetBrains Mono',monospace}
   <div class="dm carline"></div>
   <label class="f">Produit<input id="ap" placeholder="Ex. liquide lave-glace"></label>
   <label class="f">Magasin (facultatif)<input id="am"></label>
-  <label class="f">Montant (€)<input class="big" id="aa" inputmode="decimal" placeholder="0,00"></label>
+  <label class="f">Montant (â‚¬)<input class="big" id="aa" inputmode="decimal" placeholder="0,00"></label>
   <label class="f">Date<input type="date" id="ad"></label>
-  <button class="cta" id="sa">Enregistrer l’achat</button>
+  <button class="cta" id="sa">Enregistrer lâ€™achat</button>
 </section>
 
 <section class="view" id="v-clean">
@@ -104,22 +105,22 @@ input.big{height:64px;font:500 28px 'JetBrains Mono',monospace}
   <div class="dm carline"></div>
   <div id="cidle" style="display:flex;flex-direction:column;gap:14px">
     <div class="dm">Type de nettoyage</div>
-    <div class="row"><button class="chip" data-t="Intérieur">Intérieur</button><button class="chip" data-t="Extérieur">Extérieur</button><button class="chip on" data-t="Complet">Complet</button></div>
-    <button class="cta" id="cstart">Démarrer le nettoyage</button>
+    <div class="row"><button class="chip" data-t="IntÃ©rieur">IntÃ©rieur</button><button class="chip" data-t="ExtÃ©rieur">ExtÃ©rieur</button><button class="chip on" data-t="Complet">Complet</button></div>
+    <button class="cta" id="cstart">DÃ©marrer le nettoyage</button>
   </div>
   <div id="crun" hidden style="display:flex;flex-direction:column;gap:14px">
     <div style="text-align:center;padding:36px 0"><div id="cst" style="color:var(--ok);font-size:13px"></div><div class="mono" id="ct" style="font-size:56px">00:00:00</div></div>
     <label class="f">Commentaire (facultatif)<input id="cc"></label>
-    <button class="cta stop" id="cstop">Arrêter et enregistrer</button>
+    <button class="cta stop" id="cstop">ArrÃªter et enregistrer</button>
   </div>
 </section>
 
 <section class="view" id="v-set">
-  <div class="row"><button class="ib" data-go="v-home" aria-label="Retour">&#8592;</button><h1>Réglages</h1></div>
-  <label class="f">URL du script Google (se termine par /exec)<input id="url" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" autocorrect="off"></label>
+  <div class="row"><button class="ib" data-go="v-home" aria-label="Retour">&#8592;</button><h1>RÃ©glages</h1></div>
+  <label class="f">URL du script Google (se termine par /exec)<input id="url" placeholder="https://script.google.com/macros/s/â€¦/exec" autocapitalize="off" autocorrect="off"></label>
   <button class="cta" id="sset">Enregistrer</button>
   <button class="ghost" id="stest">Tester la connexion</button>
-  <div class="dm" style="margin-top:8px">Ajouter une deuxième voiture</div>
+  <div class="dm" style="margin-top:8px">Ajouter une deuxiÃ¨me voiture</div>
   <div class="row"><input id="nc" placeholder="Nom de la voiture"><button class="ib" id="addc" aria-label="Ajouter la voiture" style="width:56px">+</button></div>
 </section>
 
@@ -132,7 +133,7 @@ const L=localStorage,S=JSON.parse(L.ca||'{}');S.q=S.q||[];const sv=()=>L.ca=JSON
 let cars={liste:[],defaut:''},P={m:'mois',d:new Date()},nt='Complet',tick;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>parseFloat(String(v).replace(',','.').replace(/\s/g,''))||0;
-const eur=n=>num(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const eur=n=>num(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' â‚¬';
 const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),hm=d=>p2(d.getHours())+':'+p2(d.getMinutes());
 const multi=()=>cars.liste.length>1;
 const curCar=()=>S.car&&S.car!=='toutes'?S.car:cars.defaut;
@@ -148,11 +149,11 @@ function show(id){
 }
 $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 
-/* ---- réseau ---- */
+/* ---- rÃ©seau ---- */
 async function get(p){if(!S.url)throw 0;const j=await (await fetch(S.url+'?'+new URLSearchParams(p))).json();if(!j.ok)throw 0;return j.data}
-// true = enregistré · false = hors ligne (mis en attente) · null = refusé
+// true = enregistrÃ© Â· false = hors ligne (mis en attente) Â· null = refusÃ©
 async function send(action,data,retry){
-  if(!S.url){toast('Renseignez d’abord l’URL dans Réglages');return null}
+  if(!S.url){toast('Renseignez dâ€™abord lâ€™URL dans RÃ©glages');return null}
   let j;
   try{j=await (await fetch(S.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,data})})).json()}
   catch(e){if(!retry){S.q.push({action,data});sv()}return false}
@@ -160,7 +161,7 @@ async function send(action,data,retry){
   return true;
 }
 async function flush(){const q=S.q;S.q=[];for(const x of q)if(!await send(x.action,x.data,true))S.q.push(x);sv()}
-function done(r){if(r===null)return false;toast(r?'Enregistré ✓':'Hors ligne : envoi dès que le réseau revient');show('v-home');return true}
+function done(r){if(r===null)return false;toast(r?'EnregistrÃ© âœ“':'Hors ligne : envoi dÃ¨s que le rÃ©seau revient');show('v-home');return true}
 
 /* ---- voitures ---- */
 function carsUI(){const s=$('#car');s.hidden=!multi();if(!multi())return;
@@ -177,51 +178,51 @@ const step=k=>{P.m==='mois'?P.d.setMonth(P.d.getMonth()+k,1):P.d.setFullYear(P.d
 $('#pprev').onclick=()=>step(-1);$('#pnext').onclick=()=>step(1);
 async function home(){
   $('#plab').textContent=lab();$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===P.m));
-  $('#tcs').textContent=S.cl?'Chrono en cours':'Démarrer / arrêter';
-  $('#sync').textContent=S.q.length?S.q.length+' saisie(s) en attente d’envoi':S.url?'synchronisé · Google Sheets':'Réglages à configurer';
+  $('#tcs').textContent=S.cl?'Chrono en cours':'DÃ©marrer / arrÃªter';
+  $('#sync').textContent=S.q.length?S.q.length+' saisie(s) en attente dâ€™envoi':S.url?'synchronisÃ© Â· Google Sheets':'RÃ©glages Ã  configurer';
   try{const t=await get({action:'totaux',periode:P.m,ref:ref(),voiture:filt()});
-    $('#tot').textContent=eur(t.total);$('#det').textContent=`Carburant ${eur(t.carburant)} · Entretien ${eur(t.entretien)} · Achats ${eur(t.achats)}`}
-  catch(e){$('#tot').textContent='—';$('#det').textContent=S.url?'Hors ligne':'Ajoutez l’URL du script dans Réglages'}
+    $('#tot').textContent=eur(t.total);$('#det').textContent=`Carburant ${eur(t.carburant)} Â· Entretien et CT ${eur(t.entretien)} Â· Achats ${eur(t.achats)}`}
+  catch(e){$('#tot').textContent='â€”';$('#det').textContent=S.url?'Hors ligne':'Ajoutez lâ€™URL du script dans RÃ©glages'}
   try{const r=await get({action:'recents',n:4,voiture:filt()});
-    $('#rec').innerHTML=r.length?r.map(x=>`<div class="ent"><div>${esc(x.type)}<div class="dm">${esc(x.date)} · ${esc(x.detail)}${S.car==='toutes'&&multi()?' · '+esc(x.voiture):''}</div></div><div class="mono ac">${x.montant===''?'':eur(x.montant)}</div></div>`).join(''):'<div class="dm">Aucune saisie pour le moment.</div>'}
+    $('#rec').innerHTML=r.length?r.map(x=>`<div class="ent"><div>${esc(x.type)}<div class="dm">${esc(x.date)} Â· ${esc(x.detail)}${S.car==='toutes'&&multi()?' Â· '+esc(x.voiture):''}</div></div><div class="mono ac">${x.montant===''?'':eur(x.montant)}</div></div>`).join(''):'<div class="dm">Aucune saisie pour le moment.</div>'}
   catch(e){$('#rec').innerHTML=''}
 }
 
 /* ---- plein ---- */
-['#pm','#pv'].forEach(s=>$(s).oninput=()=>{const m=num($('#pm').value),v=num($('#pv').value);$('#ppl').textContent=m&&v?(m/v).toFixed(3).replace('.',',')+' €/L':'—'});
+['#pm','#pv'].forEach(s=>$(s).oninput=()=>{const m=num($('#pm').value),v=num($('#pv').value);$('#ppl').textContent=m&&v?(m/v).toFixed(3).replace('.',',')+' â‚¬/L':'â€”'});
 $('#sp').onclick=async()=>{const m=num($('#pm').value),v=num($('#pv').value);if(!m||!v)return toast('Saisissez le montant et le volume');
-  if(done(await send('plein',{date:$('#pd').value,montant:m,volume:v,km:$('#pk').value,voiture:curCar()}))){['#pm','#pv','#pk'].forEach(s=>$(s).value='');$('#ppl').textContent='—'}};
+  if(done(await send('plein',{date:$('#pd').value,montant:m,volume:v,km:$('#pk').value,voiture:curCar()}))){['#pm','#pv','#pk'].forEach(s=>$(s).value='');$('#ppl').textContent='â€”'}};
 
 /* ---- entretien (plusieurs lignes) ---- */
 const tl=()=>$('#et').textContent=eur($$('.lm').reduce((s,i)=>s+num(i.value),0));
 function addLine(){const d=document.createElement('div');d.className='row';
-  d.innerHTML='<input class="le" placeholder="Élément (ex. vidange)" aria-label="Élément"><input class="lm mono" inputmode="decimal" placeholder="0,00" aria-label="Montant" style="width:104px;text-align:right"><button class="ib" type="button" aria-label="Supprimer la ligne">×</button>';
+  d.innerHTML='<input class="le" placeholder="Ã‰lÃ©ment (ex. vidange)" aria-label="Ã‰lÃ©ment"><input class="lm mono" inputmode="decimal" placeholder="0,00" aria-label="Montant" style="width:104px;text-align:right"><button class="ib" type="button" aria-label="Supprimer la ligne">Ã—</button>';
   d.querySelector('button').onclick=()=>{if($$('#el .row').length>1){d.remove();tl()}};d.oninput=tl;$('#el').append(d)}
 $('#addl').onclick=addLine;
 $('#se').onclick=async()=>{
   const lignes=$$('#el .row').map(r=>({element:r.querySelector('.le').value.trim(),montant:num(r.querySelector('.lm').value)})).filter(l=>l.element||l.montant);
   if(!lignes.length)return toast('Ajoutez au moins une ligne');
-  if(done(await send('entretien',{date:$('#ed').value,garage:$('#eg').value.trim(),lignes,voiture:curCar()}))){$('#el').innerHTML='';addLine();$('#eg').value='';tl()}};
+  if(done(await send('entretien',{date:$('#ed').value,garage:$('#eg').value.trim(),km:$('#ek').value,lignes,voiture:curCar()}))){$('#el').innerHTML='';addLine();$('#eg').value='';$('#ek').value='';tl()}};
 
 /* ---- achat ---- */
 $('#sa').onclick=async()=>{const m=num($('#aa').value);if(!$('#ap').value.trim()||!m)return toast('Saisissez le produit et le montant');
   if(done(await send('achat',{date:$('#ad').value,produit:$('#ap').value.trim(),magasin:$('#am').value.trim(),montant:m,voiture:curCar()})))['#ap','#am','#aa'].forEach(s=>$(s).value='')};
 
-/* ---- nettoyage (chronomètre) ---- */
+/* ---- nettoyage (chronomÃ¨tre) ---- */
 $$('.chip').forEach(b=>b.onclick=()=>{nt=b.dataset.t;$$('.chip').forEach(x=>x.classList.toggle('on',x===b))});
 function cleanUI(){const c=S.cl;$('#cidle').hidden=!!c;$('#crun').hidden=!c;clearInterval(tick);if(!c)return;
   const f=()=>{const s=Math.floor((Date.now()-c.t)/1000);$('#ct').textContent=[s/3600,s/60%60,s%60].map(x=>p2(Math.floor(x))).join(':')};
-  f();tick=setInterval(f,1000);$('#cst').textContent='En cours · démarré à '+hm(new Date(c.t))+' · '+c.ty}
+  f();tick=setInterval(f,1000);$('#cst').textContent='En cours Â· dÃ©marrÃ© Ã  '+hm(new Date(c.t))+' Â· '+c.ty}
 $('#cstart').onclick=()=>{S.cl={t:Date.now(),ty:nt};sv();cleanUI()};
 $('#cstop').onclick=async()=>{const c=S.cl,e=new Date(),b=new Date(c.t);
   if(done(await send('nettoyage',{date:ymd(b),debut:hm(b),fin:hm(e),duree_min:Math.round((e-b)/60000),type:c.ty,commentaire:$('#cc').value.trim(),voiture:curCar()}))){delete S.cl;sv();$('#cc').value='';clearInterval(tick)}};
 
-/* ---- réglages ---- */
-$('#sset').onclick=async()=>{S.url=$('#url').value.trim();sv();await loadCars();toast('Réglages enregistrés');show('v-home')};
-$('#stest').onclick=async()=>{S.url=$('#url').value.trim();sv();const r=await send('test',{});if(r)toast('Connexion OK ✓');else if(r===false)toast('Échec : vérifiez l’URL et le déploiement')};
-$('#addc').onclick=async()=>{const n=$('#nc').value.trim();if(!n)return;if(await send('ajouter_voiture',{nom:n})){$('#nc').value='';await loadCars();toast('Voiture ajoutée : '+n)}};
+/* ---- rÃ©glages ---- */
+$('#sset').onclick=async()=>{S.url=$('#url').value.trim();sv();await loadCars();toast('RÃ©glages enregistrÃ©s');show('v-home')};
+$('#stest').onclick=async()=>{S.url=$('#url').value.trim();sv();const r=await send('test',{});if(r)toast('Connexion OK âœ“');else if(r===false)toast('Ã‰chec : vÃ©rifiez lâ€™URL et le dÃ©ploiement')};
+$('#addc').onclick=async()=>{const n=$('#nc').value.trim();if(!n)return;if(await send('ajouter_voiture',{nom:n})){$('#nc').value='';await loadCars();toast('Voiture ajoutÃ©e : '+n)}};
 
-/* ---- démarrage ---- */
+/* ---- dÃ©marrage ---- */
 addLine();tl();
 loadCars().then(()=>{show(S.url?'v-home':'v-set');flush().then(()=>$('#v-home').classList.contains('on')&&home())});
 addEventListener('online',()=>flush().then(()=>home()));
